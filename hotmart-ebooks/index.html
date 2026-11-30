@@ -1,0 +1,471 @@
+<title>Arcana Sagrada</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--
+  PLANTILLA HOTMART PAGES · TIENDA DE EBOOKS PDF (místico / espiritualidad)
+  Cómo usarla: en Hotmart Pages agrega un bloque "HTML personalizado" y pega TODO este archivo.
+  Reemplaza: (1) los 4 enlaces https://pay.hotmart.com/TU-LINK-... por tus enlaces de checkout,
+  (2) precios, (3) nombre de marca "Arcana Sagrada", (4) reseñas [entre corchetes] por reseñas reales.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* Layout: una sola columna narrativa; hero dividido (texto / portadas en abanico), catálogo en 3 columnas que apilan en móvil */
+:root{
+  --ink:#0a0912;
+  --ink-2:#12101f;
+  --ink-3:#1b1830;
+  --line:#2c2748;
+  --cream:#f1eadb;
+  --mute:#a7a0bd;
+  --gold:#e0b96a;
+  --gold-2:#f6dc9e;
+  --violet:#8b6cff;
+  --rose:#d46a8f;
+  --ok:#7fd6a4;
+  --display:'Cormorant Garamond','Georgia',serif;
+  --body:'Jost','Helvetica Neue',Arial,sans-serif;
+  color-scheme:dark;
+}
+body{margin:0;background:var(--ink);color:var(--cream)}
+.ks,.ks *{box-sizing:border-box}
+.ks{
+  font-family:var(--body);font-size:17px;line-height:1.6;color:var(--cream);background:var(--ink);
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),
+    radial-gradient(1px 1px at 78% 9%,#fff7 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 32%,#f6dc9ecc 50%,transparent 51%),
+    radial-gradient(1px 1px at 91% 41%,#fff6 50%,transparent 51%),
+    radial-gradient(1px 1px at 6% 66%,#fff6 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 63% 78%,#f6dc9eaa 50%,transparent 51%);
+}
+.ks a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.ks h1,.ks h2,.ks h3{font-family:var(--display);font-weight:600;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:.005em}
+.eyebrow{font-size:.74rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.lead{color:var(--mute);font-size:1.12rem;max-width:56ch}
+em.g{font-style:italic;color:var(--gold-2);font-weight:500}
+
+/* botones */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+  min-height:52px;padding:0 1.7rem;border-radius:999px;text-decoration:none;
+  font-weight:600;font-size:1rem;letter-spacing:.02em;border:1px solid transparent;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-gold{color:#1c1405;background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 10px 30px -10px #e0b96a99,inset 0 1px 0 #fff6}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 38px -10px #e0b96acc,inset 0 1px 0 #fff6}
+.btn-ghost{color:var(--cream);border-color:var(--line);background:#ffffff08}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-2)}
+.btn:focus-visible,.ks summary:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+
+/* barra superior */
+.bar{background:linear-gradient(90deg,#3a1f5c,#5b2a63,#3a1f5c);text-align:center;font-size:.86rem;padding:.55rem 1rem;letter-spacing:.03em}
+.bar b{color:var(--gold-2);font-weight:600}
+.nav{display:flex;align-items:center;justify-content:space-between;padding-block:1.1rem}
+.brand{font-family:var(--display);font-size:1.5rem;font-weight:700;letter-spacing:.04em;display:flex;align-items:center;gap:.6rem}
+.brand svg{width:26px;height:26px}
+.nav a.link{font-size:.92rem;color:var(--mute);text-decoration:none}
+.nav a.link:hover{color:var(--gold-2)}
+
+/* hero */
+.hero{position:relative;padding-block:2.5rem 4.5rem}
+.hero::before{content:"";position:absolute;inset:-10% -20% auto auto;width:70vw;max-width:760px;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(closest-side,#8b6cff40,#d46a8f18 55%,transparent 72%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.9rem);margin-block:1rem 1.3rem}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.proof{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-top:1.8rem;color:var(--mute);font-size:.9rem}
+.proof span{display:inline-flex;align-items:center;gap:.45rem}
+.proof svg{width:16px;height:16px;color:var(--ok)}
+
+/* portadas */
+.cover{
+  position:relative;aspect-ratio:5/7;border-radius:6px 12px 12px 6px;overflow:hidden;
+  padding:1.1rem 1rem;display:flex;flex-direction:column;justify-content:space-between;text-align:center;
+  box-shadow:0 30px 60px -20px #000c,0 0 0 1px #ffffff14,inset 6px 0 0 #00000040,inset 7px 0 0 #ffffff12;
+}
+.cover .k{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-2);opacity:.9;font-weight:600}
+.cover .t{font-family:var(--display);font-size:1.45rem;font-weight:700;line-height:1.02;color:#fff}
+.cover .t small{display:block;font-size:.62em;font-weight:500;font-style:italic;color:var(--gold-2);margin-top:.35rem}
+.cover svg.art{position:absolute;inset:0;width:100%;height:100%;opacity:.95}
+.cover>*:not(.art){position:relative;z-index:1}
+.c-salmos{background:linear-gradient(165deg,#3b2a0d 0%,#1a1206 60%,#0d0903 100%)}
+.c-tarot{background:linear-gradient(165deg,#2b1558 0%,#150c33 60%,#0a0619 100%)}
+.c-astros{background:linear-gradient(165deg,#0f2a4a 0%,#0a1633 60%,#060b1c 100%)}
+.fan{position:relative;height:clamp(340px,46vw,470px)}
+.fan .cover{position:absolute;width:44%;top:50%;left:50%}
+.fan .f1{transform:translate(-128%,-46%) rotate(-9deg);animation:fl 7s ease-in-out infinite}
+.fan .f2{transform:translate(-50%,-54%);z-index:2;width:48%;animation:fl 7s ease-in-out -2s infinite}
+.fan .f3{transform:translate(28%,-46%) rotate(9deg);animation:fl 7s ease-in-out -4s infinite}
+@keyframes fl{50%{translate:0 -10px}}
+
+/* tira de beneficios */
+.strip{border-block:1px solid var(--line);background:#ffffff05}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;padding-block:1.4rem}
+.strip div{display:flex;align-items:center;gap:.8rem;font-size:.92rem;line-height:1.3}
+.strip svg{flex:none;width:28px;height:28px;color:var(--gold)}
+.strip b{display:block;font-weight:600}
+.strip span{color:var(--mute);font-size:.82rem}
+
+/* secciones */
+.sec{padding-block:5rem}
+.sec-head{display:grid;gap:.9rem;margin-bottom:2.8rem}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3.2rem);max-width:20ch}
+
+/* catálogo */
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.item{display:flex;flex-direction:column;gap:1.2rem;padding:1.4rem;border-radius:18px;background:linear-gradient(180deg,var(--ink-3),var(--ink-2));border:1px solid var(--line);position:relative;min-width:0}
+.item .cover{width:62%;margin:.2rem auto 0}
+.item h3{font-size:1.65rem}
+.item p{margin:0;color:var(--mute);font-size:.96rem}
+.item ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.92rem}
+.item li{display:flex;gap:.55rem;align-items:flex-start}
+.item li svg{flex:none;width:16px;height:16px;margin-top:.3em;color:var(--ok)}
+.buy{margin-top:auto;display:grid;gap:.8rem;padding-top:1.1rem;border-top:1px dashed var(--line)}
+.price{display:flex;align-items:baseline;gap:.7rem}
+.price b{font-family:var(--display);font-size:2.4rem;font-weight:700;color:var(--gold-2);line-height:1}
+.price s{color:var(--mute);font-size:1rem}
+.tag{position:absolute;top:-12px;left:1.2rem;background:var(--rose);color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:.35rem .8rem;border-radius:999px}
+
+/* combo */
+.combo{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:2.5rem;align-items:center;margin-top:2.2rem;padding:2.4rem;border-radius:24px;
+  background:radial-gradient(120% 140% at 0% 0%,#3a2a6e 0%,#1a1433 55%,#120e24 100%);border:1px solid #e0b96a66;overflow:hidden}
+.combo::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 80px #e0b96a18;pointer-events:none}
+.combo .fan{height:clamp(260px,32vw,340px)}
+.combo h3{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-block:.6rem .8rem}
+.combo .price b{font-size:3.2rem}
+.save{display:inline-block;background:#7fd6a41f;color:var(--ok);border:1px solid #7fd6a455;border-radius:999px;font-size:.8rem;font-weight:600;padding:.25rem .75rem}
+.combo ul{list-style:none;padding:0;margin:1.1rem 0 1.5rem;display:grid;gap:.5rem}
+.combo li{display:flex;gap:.6rem;align-items:flex-start}
+.combo li svg{flex:none;width:18px;height:18px;margin-top:.25em;color:var(--gold)}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.step{padding:1.6rem;border-radius:16px;border:1px solid var(--line);background:#ffffff05}
+.step .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#e0b96a1a;color:var(--gold);margin-bottom:1rem}
+.step .ic svg{width:24px;height:24px}
+.step h3{font-size:1.4rem;margin-bottom:.4rem}
+.step p{margin:0;color:var(--mute);font-size:.96rem}
+
+/* para quién */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.pills{display:flex;flex-wrap:wrap;gap:.6rem}
+.pills span{padding:.55rem 1rem;border:1px solid var(--line);border-radius:999px;font-size:.92rem;background:var(--ink-2)}
+.quote{font-family:var(--display);font-style:italic;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.25;color:var(--gold-2);border-left:2px solid var(--gold);padding-left:1.4rem;margin:0}
+.quote small{display:block;margin-top:.8rem;font-family:var(--body);font-style:normal;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+
+/* reseñas */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.rev{padding:1.5rem;border-radius:16px;background:var(--ink-2);border:1px solid var(--line);display:grid;gap:.9rem;align-content:start}
+.stars{color:var(--gold);letter-spacing:.15em}
+.rev p{margin:0;font-size:.98rem}
+.rev footer{color:var(--mute);font-size:.85rem}
+
+/* garantía */
+.guar{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;padding:2.2rem;border-radius:22px;border:1px solid var(--line);background:linear-gradient(135deg,#1b1830,#0f0d1d)}
+.seal{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;text-align:center;border:2px solid var(--gold);color:var(--gold-2);
+  background:radial-gradient(closest-side,#e0b96a22,transparent);box-shadow:0 0 0 6px #0a0912,0 0 0 7px #e0b96a66;font-family:var(--display);line-height:1}
+.seal b{font-size:2.8rem;display:block}
+.seal span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-family:var(--body);font-weight:600}
+.guar h3{font-size:1.9rem;margin-bottom:.5rem}
+.guar p{margin:0;color:var(--mute);max-width:62ch}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;max-width:820px}
+.faq details{border:1px solid var(--line);border-radius:14px;background:var(--ink-2);padding:0 1.3rem}
+.faq summary{cursor:pointer;list-style:none;padding:1.1rem 0;font-weight:500;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;color:var(--gold);line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding-bottom:1.2rem;color:var(--mute)}
+
+/* cierre */
+.final{text-align:center;padding-block:5.5rem;position:relative}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 50% 100%,#8b6cff30,transparent 70%);pointer-events:none}
+.final h2{font-size:clamp(2.2rem,5.4vw,4rem);max-width:18ch;margin:0 auto 1.2rem}
+.final .lead{margin:0 auto 2rem}
+.foot{border-top:1px solid var(--line);padding-block:2rem 6rem;color:var(--mute);font-size:.82rem;text-align:center;display:grid;gap:.5rem}
+
+/* CTA fijo en móvil */
+.sticky{display:none}
+
+@media (max-width:900px){
+  .hero-grid,.combo,.two{grid-template-columns:1fr}
+  .shop,.steps,.reviews{grid-template-columns:1fr}
+  .strip .wrap{grid-template-columns:1fr 1fr}
+  .item .cover{width:48%}
+  .sec{padding-block:3.6rem}
+  .combo{padding:1.6rem}
+  .guar{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .hero{padding-block:1.5rem 3rem}
+  .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:.8rem;align-items:center;justify-content:space-between;
+    padding:.7rem max(16px,env(safe-area-inset-right,0px)) calc(.7rem + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+    background:#0a0912ee;border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+  .sticky div{line-height:1.2;font-size:.82rem;color:var(--mute)}
+  .sticky b{display:block;color:var(--gold-2);font-family:var(--display);font-size:1.5rem}
+  .sticky .btn{min-height:46px;padding:0 1.2rem}
+}
+@media (max-width:480px){
+  .strip .wrap{grid-template-columns:1fr}
+  .hero .cta-row .btn{width:100%}
+  .fan .cover{padding:.7rem .55rem}
+  .fan .cover .t{font-size:1rem}
+  .fan .cover .k{font-size:.45rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .fan .cover{animation:none}
+  .btn{transition:none}
+}
+</style>
+
+<!-- Símbolos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="moon" viewBox="0 0 32 32"><path d="M22 4a12.5 12.5 0 1 0 6 22A10 10 0 0 1 22 4z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="ks" id="arcana">
+
+  <div class="bar"><b>Descarga inmediata</b> · Tu PDF llega a tu correo en minutos · Garantía de 7 días</div>
+
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand"><svg style="color:var(--gold)"><use href="#moon"/></svg> Arcana Sagrada</div>
+      <a class="link" href="#catalogo">Ver los libros</a>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Biblioteca espiritual en PDF</div>
+        <h1>Lee las señales. <em class="g">Guía tu camino</em> con sabiduría antigua.</h1>
+        <p class="lead">Tres guías prácticas para aprender a usar los salmos, interpretar el tarot y conectar con los ángeles y los astros. Paso a paso, en español y listas para leer hoy mismo en tu celular.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#catalogo">Elegir mi libro</a>
+          <a class="btn btn-ghost" href="#combo">Ver el pack completo</a>
+        </div>
+        <div class="proof">
+          <span><svg><use href="#ck"/></svg>PDF de descarga inmediata</span>
+          <span><svg><use href="#ck"/></svg>Pago seguro con Hotmart</span>
+          <span><svg><use href="#ck"/></svg>Garantía de 7 días</span>
+        </div>
+      </div>
+
+      <div class="fan" aria-hidden="true">
+        <div class="cover c-tarot f1">
+          <svg class="art" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#f6dc9e" stroke-width="1" opacity=".55"><rect x="60" y="110" width="130" height="150" rx="8"/><circle cx="125" cy="185" r="38"/></g><path d="M133 150a35 35 0 1 0 0 70a28 28 0 0 1 0-70z" fill="#f6dc9e" opacity=".9"/><g fill="#f6dc9e"><circle cx="82" cy="130" r="2"/><circle cx="170" cy="240" r="2"/><circle cx="165" cy="130" r="1.5"/></g></svg>
+          <span class="k">Guía práctica</span><span class="t">Tarot<small>desde cero</small></span><span class="k">Arcana Sagrada</span>
+        </div>
+        <div class="cover c-salmos f2">
+          <svg class="art" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice"><g stroke="#f6dc9e" stroke-width="1" opacity=".5"><path d="M125 175L20 20M125 175L70 10M125 175L125 5M125 175L180 10M125 175L230 20M125 175L5 90M125 175L245 90"/></g><path d="M70 205c28-12 45-8 55 4c10-12 27-16 55-4v52c-28-12-45-8-55 4c-10-12-27-16-55-4z" fill="#1a1206" stroke="#f6dc9e" stroke-width="2"/><path d="M125 209v52" stroke="#f6dc9e" stroke-width="2"/><circle cx="125" cy="175" r="9" fill="#f6dc9e"/></svg>
+          <span class="k">Guía práctica</span><span class="t">Los Salmos<small>y su poder</small></span><span class="k">Arcana Sagrada</span>
+        </div>
+        <div class="cover c-astros f3">
+          <svg class="art" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#f6dc9e" stroke-width="1" opacity=".6"><circle cx="125" cy="185" r="62"/><circle cx="125" cy="185" r="42"/><path d="M80 150l35-20 30 35 45-15M115 130l10 55-35 30"/></g><g fill="#f6dc9e"><circle cx="80" cy="150" r="3.5"/><circle cx="115" cy="130" r="3"/><circle cx="145" cy="165" r="3.5"/><circle cx="190" cy="150" r="3"/><circle cx="125" cy="185" r="3"/><circle cx="90" cy="215" r="3"/></g></svg>
+          <span class="k">Guía práctica</span><span class="t">Ángeles y Astros<small>tu mapa interior</small></span><span class="k">Arcana Sagrada</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TIRA -->
+  <section class="strip" aria-label="Ventajas">
+    <div class="wrap">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg><p style="margin:0"><b>Descarga al instante</b><span>Acceso en tu correo</span></p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><p style="margin:0"><b>Lee en tu celular</b><span>PDF para cualquier pantalla</span></p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><p style="margin:0"><b>Compra protegida</b><span>Pagos por Hotmart</span></p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg><p style="margin:0"><b>7 días de garantía</b><span>Si no es para ti, te devolvemos el dinero</span></p></div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <section class="sec" id="catalogo">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Catálogo</div>
+        <h2>Elige la guía que <em class="g">tu momento</em> necesita</h2>
+        <p class="lead">Cada libro es independiente. Empieza por el que más te llame o llévate los tres con descuento.</p>
+      </div>
+
+      <div class="shop">
+
+        <article class="item">
+          <div class="cover c-salmos">
+            <svg class="art" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice"><g stroke="#f6dc9e" stroke-width="1" opacity=".5"><path d="M125 175L20 20M125 175L70 10M125 175L125 5M125 175L180 10M125 175L230 20M125 175L5 90M125 175L245 90"/></g><path d="M70 205c28-12 45-8 55 4c10-12 27-16 55-4v52c-28-12-45-8-55 4c-10-12-27-16-55-4z" fill="#1a1206" stroke="#f6dc9e" stroke-width="2"/><path d="M125 209v52" stroke="#f6dc9e" stroke-width="2"/><circle cx="125" cy="175" r="9" fill="#f6dc9e"/></svg>
+            <span class="k">Guía práctica</span><span class="t">Los Salmos<small>y su poder</small></span><span class="k">Arcana Sagrada</span>
+          </div>
+          <h3>El Poder de los Salmos</h3>
+          <p>Aprende qué salmo usar para cada situación de tu vida y cómo rezarlo con intención, constancia y fe.</p>
+          <ul>
+            <li><svg><use href="#ck"/></svg>Salmos para protección, abundancia, amor y paz</li>
+            <li><svg><use href="#ck"/></svg>Rituales simples con velas, agua y oración</li>
+            <li><svg><use href="#ck"/></svg>Plan de 21 días para crear el hábito</li>
+          </ul>
+          <div class="buy">
+            <div class="price"><b>US$ 9</b><s>US$ 19</s></div>
+            <!-- REEMPLAZA con tu enlace de checkout de Hotmart -->
+            <a class="btn btn-gold" href="https://pay.hotmart.com/TU-LINK-SALMOS">Quiero este libro</a>
+          </div>
+        </article>
+
+        <article class="item">
+          <span class="tag">Más vendido</span>
+          <div class="cover c-tarot">
+            <svg class="art" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#f6dc9e" stroke-width="1" opacity=".55"><rect x="60" y="110" width="130" height="150" rx="8"/><circle cx="125" cy="185" r="38"/></g><path d="M133 150a35 35 0 1 0 0 70a28 28 0 0 1 0-70z" fill="#f6dc9e" opacity=".9"/><g fill="#f6dc9e"><circle cx="82" cy="130" r="2"/><circle cx="170" cy="240" r="2"/><circle cx="165" cy="130" r="1.5"/></g></svg>
+            <span class="k">Guía práctica</span><span class="t">Tarot<small>desde cero</small></span><span class="k">Arcana Sagrada</span>
+          </div>
+          <h3>Tarot desde Cero</h3>
+          <p>Entiende los 78 arcanos, aprende a barajar, hacer tiradas y leer las cartas con claridad y criterio propio.</p>
+          <ul>
+            <li><svg><use href="#ck"/></svg>Significado de los 22 arcanos mayores y los menores</li>
+            <li><svg><use href="#ck"/></svg>7 tiradas listas: amor, trabajo, decisiones</li>
+            <li><svg><use href="#ck"/></svg>Cómo interpretar combinaciones y cartas invertidas</li>
+          </ul>
+          <div class="buy">
+            <div class="price"><b>US$ 12</b><s>US$ 24</s></div>
+            <a class="btn btn-gold" href="https://pay.hotmart.com/TU-LINK-TAROT">Quiero este libro</a>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="cover c-astros">
+            <svg class="art" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#f6dc9e" stroke-width="1" opacity=".6"><circle cx="125" cy="185" r="62"/><circle cx="125" cy="185" r="42"/><path d="M80 150l35-20 30 35 45-15M115 130l10 55-35 30"/></g><g fill="#f6dc9e"><circle cx="80" cy="150" r="3.5"/><circle cx="115" cy="130" r="3"/><circle cx="145" cy="165" r="3.5"/><circle cx="190" cy="150" r="3"/><circle cx="125" cy="185" r="3"/><circle cx="90" cy="215" r="3"/></g></svg>
+            <span class="k">Guía práctica</span><span class="t">Ángeles y Astros<small>tu mapa interior</small></span><span class="k">Arcana Sagrada</span>
+          </div>
+          <h3>Ángeles y Astros</h3>
+          <p>Descubre tu ángel guardián, entiende tu carta astral básica y aprovecha las fases de la luna a tu favor.</p>
+          <ul>
+            <li><svg><use href="#ck"/></svg>Cómo pedir ayuda y reconocer señales angelicales</li>
+            <li><svg><use href="#ck"/></svg>Signos, planetas y casas explicados sin complicar</li>
+            <li><svg><use href="#ck"/></svg>Calendario lunar con rituales por fase</li>
+          </ul>
+          <div class="buy">
+            <div class="price"><b>US$ 9</b><s>US$ 19</s></div>
+            <a class="btn btn-gold" href="https://pay.hotmart.com/TU-LINK-ASTROS">Quiero este libro</a>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- COMBO -->
+      <div class="combo" id="combo">
+        <div class="fan" aria-hidden="true">
+          <div class="cover c-tarot f1"><span class="k">Guía</span><span class="t">Tarot</span><span class="k">Arcana</span></div>
+          <div class="cover c-salmos f2"><span class="k">Guía</span><span class="t">Los Salmos</span><span class="k">Arcana</span></div>
+          <div class="cover c-astros f3"><span class="k">Guía</span><span class="t">Ángeles y Astros</span><span class="k">Arcana</span></div>
+        </div>
+        <div>
+          <span class="save">Ahorras más del 40%</span>
+          <h3>Pack Biblioteca Sagrada</h3>
+          <p class="lead" style="margin:0">Los tres libros juntos, con un regalo extra para empezar.</p>
+          <ul>
+            <li><svg><use href="#ck"/></svg>Los 3 ebooks completos en PDF</li>
+            <li><svg><use href="#ck"/></svg>Bonus: calendario lunar imprimible</li>
+            <li><svg><use href="#ck"/></svg>Actualizaciones gratis de cada libro</li>
+          </ul>
+          <div class="price" style="margin-bottom:1.2rem"><b>US$ 19</b><s>US$ 62</s></div>
+          <a class="btn btn-gold" href="https://pay.hotmart.com/TU-LINK-PACK">Quiero el pack completo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Cómo funciona</div>
+        <h2>De la compra a tu primera lectura en <em class="g">minutos</em></h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></div><h3>Eliges y pagas</h3><p>Pagas con tarjeta, PIX, transferencia u otros medios disponibles en Hotmart, en un checkout seguro.</p></div>
+        <div class="step"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></div><h3>Recibes el acceso</h3><p>Hotmart te envía por correo el enlace de descarga apenas se confirma el pago.</p></div>
+        <div class="step"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg></div><h3>Descargas y lees</h3><p>Guarda el PDF en tu celular, tablet o computador y léelo cuando quieras, sin conexión.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUIÉN -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap two">
+      <div>
+        <div class="eyebrow">Para quién es</div>
+        <h2 style="font-size:clamp(2rem,4vw,3rem);margin:.9rem 0 1.4rem">Si sientes que hay <em class="g">algo más</em> y no sabes por dónde empezar</h2>
+        <div class="pills">
+          <span>Principiantes</span><span>Buscas claridad en el amor</span><span>Decisiones de trabajo</span><span>Quieres rezar con intención</span><span>Curiosidad por los astros</span><span>Ya lees y quieres profundizar</span>
+        </div>
+      </div>
+      <blockquote class="quote">“Lo que buscas también te está buscando.”<small>Sabiduría atribuida a Rumi</small></blockquote>
+    </div>
+  </section>
+
+  <!-- RESEÑAS -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Lectores</div>
+        <h2>Lo que dicen quienes ya empezaron</h2>
+      </div>
+      <!-- REEMPLAZA estos textos entre corchetes por reseñas reales de tus clientes -->
+      <div class="reviews">
+        <div class="rev"><div class="stars">★★★★★</div><p>[Escribe aquí la reseña real de un cliente sobre el libro de Salmos.]</p><footer>[Nombre] · [País]</footer></div>
+        <div class="rev"><div class="stars">★★★★★</div><p>[Escribe aquí la reseña real de un cliente sobre el libro de Tarot.]</p><footer>[Nombre] · [País]</footer></div>
+        <div class="rev"><div class="stars">★★★★★</div><p>[Escribe aquí la reseña real de un cliente sobre Ángeles y Astros.]</p><footer>[Nombre] · [País]</footer></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GARANTÍA -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="guar">
+        <div class="seal"><div><b>7</b><span>días</span></div></div>
+        <div>
+          <h3>Pruébalo sin riesgo</h3>
+          <p>Si en los primeros 7 días sientes que el libro no es para ti, pides el reembolso desde Hotmart y te devuelven el 100% de tu dinero, sin preguntas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div class="eyebrow">Preguntas frecuentes</div><h2>Antes de comprar</h2></div>
+      <div class="faq">
+        <details><summary>¿Son libros físicos o digitales?</summary><p>Son ebooks en formato PDF. No se envía nada físico: descargas el archivo y lo lees en el dispositivo que prefieras.</p></details>
+        <details><summary>¿Cuándo recibo mi libro?</summary><p>Apenas Hotmart confirma el pago recibes un correo con el acceso. Con tarjeta suele ser en minutos.</p></details>
+        <details><summary>¿Necesito experiencia previa?</summary><p>No. Cada guía parte desde cero y explica los conceptos con ejemplos simples.</p></details>
+        <details><summary>¿Puedo leerlo en el celular?</summary><p>Sí. El PDF se adapta a celular, tablet y computador, y una vez descargado puedes leerlo sin internet.</p></details>
+        <details><summary>¿Y si no me gusta?</summary><p>Tienes 7 días de garantía. Solicitas el reembolso desde Hotmart y se te devuelve tu dinero.</p></details>
+        <details><summary>¿Qué medios de pago hay?</summary><p>Los que Hotmart habilite en tu país: tarjeta de crédito o débito, y según la región PIX, boleto, PayPal u otros.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="final">
+    <div class="wrap" style="position:relative">
+      <div class="eyebrow">Tu momento es ahora</div>
+      <h2 style="margin-top:1rem">Empieza hoy a leer las señales</h2>
+      <p class="lead">Llévate la Biblioteca Sagrada completa por menos de lo que cuesta una sola consulta.</p>
+      <a class="btn btn-gold" href="https://pay.hotmart.com/TU-LINK-PACK">Quiero el pack completo · US$ 19</a>
+    </div>
+  </section>
+
+  <footer class="foot wrap">
+    <div class="brand" style="justify-content:center"><svg style="color:var(--gold)"><use href="#moon"/></svg> Arcana Sagrada</div>
+    <div>Contenido de carácter espiritual y de entretenimiento. No sustituye asesoría médica, legal ni psicológica.</div>
+    <div>© 2026 Arcana Sagrada · Pagos procesados por Hotmart</div>
+  </footer>
+
+  <div class="sticky">
+    <div>Pack completo<b>US$ 19</b></div>
+    <a class="btn btn-gold" href="https://pay.hotmart.com/TU-LINK-PACK">Comprar ahora</a>
+  </div>
+</div>
