@@ -3,7 +3,7 @@
 <!--
   PLANTILLA HOTMART PAGES · TIENDA DE EBOOKS PDF (místico / espiritualidad)
   Cómo usarla: en Hotmart Pages agrega un bloque "HTML personalizado" y pega TODO este archivo.
-  Reemplaza: (1) los 4 enlaces https://pay.hotmart.com/TU-LINK-... por tus enlaces de checkout,
+  Reemplaza: (1) los 3 enlaces https://pay.hotmart.com/TU-LINK-... por tus enlaces de checkout,
   (2) precios, (3) nombre de marca "Biblioteca Sagrada", (4) reseñas [entre corchetes] por reseñas reales.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,6 +98,9 @@ em.g{font-style:italic;color:var(--gold-2);font-weight:500}
 .fan .f1{transform:translate(-128%,-46%) rotate(-9deg);animation:fl 7s ease-in-out infinite}
 .fan .f2{transform:translate(-50%,-54%);z-index:2;width:48%;animation:fl 7s ease-in-out -2s infinite}
 .fan .f3{transform:translate(28%,-46%) rotate(9deg);animation:fl 7s ease-in-out -4s infinite}
+.fan .cover{width:48%}
+.fan .f1{transform:translate(-92%,-50%) rotate(-6deg)}
+.fan .f3{transform:translate(-8%,-48%) rotate(6deg);z-index:2}
 @keyframes fl{50%{translate:0 -10px}}
 
 /* tira de beneficios */
@@ -114,7 +117,7 @@ em.g{font-style:italic;color:var(--gold-2);font-weight:500}
 .sec-head h2{font-size:clamp(2rem,4.4vw,3.2rem);max-width:20ch}
 
 /* catálogo */
-.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.shop{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;max-width:880px;margin-inline:auto}
 .item{display:flex;flex-direction:column;gap:1.2rem;padding:1.4rem;border-radius:18px;background:linear-gradient(180deg,var(--ink-3),var(--ink-2));border:1px solid var(--line);position:relative;min-width:0}
 .item .cover{width:62%;margin:.2rem auto 0}
 .item h3{font-size:1.65rem}
@@ -246,10 +249,10 @@ em.g{font-style:italic;color:var(--gold-2);font-weight:500}
       <div>
         <div class="eyebrow">Biblioteca espiritual en PDF</div>
         <h1>Lee las señales. <em class="g">Guía tu camino</em> con sabiduría antigua.</h1>
-        <p class="lead">Tres guías prácticas para aprender a usar los salmos, interpretar el tarot y conectar con los ángeles y los astros. Paso a paso, en español y listas para leer hoy mismo en tu celular.</p>
+        <p class="lead">Dos guías prácticas para aprender a usar los 150 Tehilim y para interpretar los astros, el tarot y los ángeles en un solo libro. En español y listas para leer hoy mismo en tu celular.</p>
         <div class="cta-row">
           <a class="btn btn-gold" href="#catalogo">Elegir mi libro</a>
-          <a class="btn btn-ghost" href="#combo">Ver el pack completo</a>
+          <a class="btn btn-ghost" href="#combo">Ver el pack con descuento</a>
         </div>
         <div class="proof">
           <span><svg><use href="#ck"/></svg>PDF de descarga inmediata</span>
@@ -259,18 +262,8 @@ em.g{font-style:italic;color:var(--gold-2);font-weight:500}
       </div>
 
       <div class="fan" aria-hidden="true">
-        <div class="cover c-tarot f1">
-          <svg class="art" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#f6dc9e" stroke-width="1" opacity=".55"><rect x="60" y="110" width="130" height="150" rx="8"/><circle cx="125" cy="185" r="38"/></g><path d="M133 150a35 35 0 1 0 0 70a28 28 0 0 1 0-70z" fill="#f6dc9e" opacity=".9"/><g fill="#f6dc9e"><circle cx="82" cy="130" r="2"/><circle cx="170" cy="240" r="2"/><circle cx="165" cy="130" r="1.5"/></g></svg>
-          <span class="k">Guía práctica</span><span class="t">Tarot<small>desde cero</small></span><span class="k">Biblioteca Sagrada</span>
-        </div>
-        <div class="cover c-salmos f2">
-          <svg class="art" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice"><g stroke="#f6dc9e" stroke-width="1" opacity=".5"><path d="M125 175L20 20M125 175L70 10M125 175L125 5M125 175L180 10M125 175L230 20M125 175L5 90M125 175L245 90"/></g><path d="M70 205c28-12 45-8 55 4c10-12 27-16 55-4v52c-28-12-45-8-55 4c-10-12-27-16-55-4z" fill="#1a1206" stroke="#f6dc9e" stroke-width="2"/><path d="M125 209v52" stroke="#f6dc9e" stroke-width="2"/><circle cx="125" cy="175" r="9" fill="#f6dc9e"/></svg>
-          <span class="k">Guía práctica</span><span class="t">Los Salmos<small>y su poder</small></span><span class="k">Biblioteca Sagrada</span>
-        </div>
-        <div class="cover c-astros f3">
-          <svg class="art" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#f6dc9e" stroke-width="1" opacity=".6"><circle cx="125" cy="185" r="62"/><circle cx="125" cy="185" r="42"/><path d="M80 150l35-20 30 35 45-15M115 130l10 55-35 30"/></g><g fill="#f6dc9e"><circle cx="80" cy="150" r="3.5"/><circle cx="115" cy="130" r="3"/><circle cx="145" cy="165" r="3.5"/><circle cx="190" cy="150" r="3"/><circle cx="125" cy="185" r="3"/><circle cx="90" cy="215" r="3"/></g></svg>
-          <span class="k">Guía práctica</span><span class="t">Ángeles y Astros<small>tu mapa interior</small></span><span class="k">Biblioteca Sagrada</span>
-        </div>
+        <div class="cover c-astros f1"><svg class="art" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#f6dc9e" stroke-width="1.2" opacity=".7"><circle cx="125" cy="170" r="46"/><circle cx="125" cy="170" r="30"/><path d="M79 170c-30-30-55-28-68-8c24-2 40 8 52 28c-26-8-42 0-50 16c26-4 46 6 66 22M171 170c30-30 55-28 68-8c-24-2-40 8-52 28c26-8 42 0 50 16c-26-4-46 6-66 22"/></g><circle cx="125" cy="170" r="12" fill="#f6dc9e"/><g fill="#f6dc9e"><circle cx="60" cy="90" r="2"/><circle cx="195" cy="100" r="2.5"/><circle cx="170" cy="60" r="1.5"/><circle cx="90" cy="250" r="2"/></g></svg><span class="k">Astros · Tarot · Ángeles</span><span class="t">El Código Celeste</span><span class="k">Biblioteca Sagrada</span></div>
+        <div class="cover c-salmos f3"><svg class="art" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice"><g stroke="#f6dc9e" stroke-width="1" opacity=".5"><path d="M125 175L20 20M125 175L70 10M125 175L125 5M125 175L180 10M125 175L230 20M125 175L5 90M125 175L245 90"/></g><path d="M70 205c28-12 45-8 55 4c10-12 27-16 55-4v52c-28-12-45-8-55 4c-10-12-27-16-55-4z" fill="#1a1206" stroke="#f6dc9e" stroke-width="2"/><path d="M125 209v52" stroke="#f6dc9e" stroke-width="2"/><circle cx="125" cy="175" r="9" fill="#f6dc9e"/></svg><span class="k">Guía práctica y cabalística</span><span class="t">El Uso de los Salmos<small>150 Tehilim</small></span><span class="k">Biblioteca Sagrada</span></div>
       </div>
     </div>
   </header>
@@ -291,64 +284,41 @@ em.g{font-style:italic;color:var(--gold-2);font-weight:500}
       <div class="sec-head">
         <div class="eyebrow">Catálogo</div>
         <h2>Elige la guía que <em class="g">tu momento</em> necesita</h2>
-        <p class="lead">Cada libro es independiente. Empieza por el que más te llame o llévate los tres con descuento.</p>
+        <p class="lead">Cada libro es independiente. Empieza por el que más te llame o llévate los dos con descuento.</p>
       </div>
 
       <div class="shop">
 
         <article class="item">
-          <div class="cover c-salmos">
-            <svg class="art" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice"><g stroke="#f6dc9e" stroke-width="1" opacity=".5"><path d="M125 175L20 20M125 175L70 10M125 175L125 5M125 175L180 10M125 175L230 20M125 175L5 90M125 175L245 90"/></g><path d="M70 205c28-12 45-8 55 4c10-12 27-16 55-4v52c-28-12-45-8-55 4c-10-12-27-16-55-4z" fill="#1a1206" stroke="#f6dc9e" stroke-width="2"/><path d="M125 209v52" stroke="#f6dc9e" stroke-width="2"/><circle cx="125" cy="175" r="9" fill="#f6dc9e"/></svg>
-            <span class="k">Guía práctica</span><span class="t">Los Salmos<small>y su poder</small></span><span class="k">Biblioteca Sagrada</span>
-          </div>
-          <h3>El Poder de los Salmos</h3>
-          <p>Aprende qué salmo usar para cada situación de tu vida y cómo rezarlo con intención, constancia y fe.</p>
+          <span class="tag">3 guías en 1</span>
+          <div class="cover c-astros"><svg class="art" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#f6dc9e" stroke-width="1.2" opacity=".7"><circle cx="125" cy="170" r="46"/><circle cx="125" cy="170" r="30"/><path d="M79 170c-30-30-55-28-68-8c24-2 40 8 52 28c-26-8-42 0-50 16c26-4 46 6 66 22M171 170c30-30 55-28 68-8c-24-2-40 8-52 28c26-8 42 0 50 16c-26-4-46 6-66 22"/></g><circle cx="125" cy="170" r="12" fill="#f6dc9e"/><g fill="#f6dc9e"><circle cx="60" cy="90" r="2"/><circle cx="195" cy="100" r="2.5"/><circle cx="170" cy="60" r="1.5"/><circle cx="90" cy="250" r="2"/></g></svg><span class="k">Astros · Tarot · Ángeles</span><span class="t">El Código Celeste</span><span class="k">Biblioteca Sagrada</span></div>
+          <h3>El Código Celeste</h3>
+          <p>Astros, Tarot y Ángeles. Una sola guía para aprender a leer las señales del cielo, las cartas y los mensajes angelicales.</p>
           <ul>
-            <li><svg><use href="#ck"/></svg>Salmos para protección, abundancia, amor y paz</li>
-            <li><svg><use href="#ck"/></svg>Rituales simples con velas, agua y oración</li>
-            <li><svg><use href="#ck"/></svg>Plan de 21 días para crear el hábito</li>
-          </ul>
-          <div class="buy">
-            <div class="price"><b>US$ 9</b><s>US$ 19</s></div>
-            <!-- REEMPLAZA con tu enlace de checkout de Hotmart -->
-            <a class="btn btn-gold" href="https://pay.hotmart.com/TU-LINK-SALMOS">Quiero este libro</a>
-          </div>
-        </article>
-
-        <article class="item">
-          <span class="tag">Más vendido</span>
-          <div class="cover c-tarot">
-            <svg class="art" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#f6dc9e" stroke-width="1" opacity=".55"><rect x="60" y="110" width="130" height="150" rx="8"/><circle cx="125" cy="185" r="38"/></g><path d="M133 150a35 35 0 1 0 0 70a28 28 0 0 1 0-70z" fill="#f6dc9e" opacity=".9"/><g fill="#f6dc9e"><circle cx="82" cy="130" r="2"/><circle cx="170" cy="240" r="2"/><circle cx="165" cy="130" r="1.5"/></g></svg>
-            <span class="k">Guía práctica</span><span class="t">Tarot<small>desde cero</small></span><span class="k">Biblioteca Sagrada</span>
-          </div>
-          <h3>Tarot desde Cero</h3>
-          <p>Entiende los 78 arcanos, aprende a barajar, hacer tiradas y leer las cartas con claridad y criterio propio.</p>
-          <ul>
-            <li><svg><use href="#ck"/></svg>Significado de los 22 arcanos mayores y los menores</li>
-            <li><svg><use href="#ck"/></svg>7 tiradas listas: amor, trabajo, decisiones</li>
-            <li><svg><use href="#ck"/></svg>Cómo interpretar combinaciones y cartas invertidas</li>
+            <li><svg><use href="#ck"/></svg>Astros, tarot y ángeles explicados desde cero</li>
+            <li><svg><use href="#ck"/></svg>Cómo interpretar cartas, signos y señales</li>
+            <li><svg><use href="#ck"/></svg>Pensado para empezar sin experiencia previa</li>
           </ul>
           <div class="buy">
             <div class="price"><b>US$ 12</b><s>US$ 24</s></div>
-            <a class="btn btn-gold" href="https://pay.hotmart.com/TU-LINK-TAROT">Quiero este libro</a>
+            <!-- REEMPLAZA con tu enlace de checkout de Hotmart (producto ID 9109805) -->
+            <a class="btn btn-gold" href="https://pay.hotmart.com/TU-LINK-CELESTE">Quiero este libro</a>
           </div>
         </article>
 
         <article class="item">
-          <div class="cover c-astros">
-            <svg class="art" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#f6dc9e" stroke-width="1" opacity=".6"><circle cx="125" cy="185" r="62"/><circle cx="125" cy="185" r="42"/><path d="M80 150l35-20 30 35 45-15M115 130l10 55-35 30"/></g><g fill="#f6dc9e"><circle cx="80" cy="150" r="3.5"/><circle cx="115" cy="130" r="3"/><circle cx="145" cy="165" r="3.5"/><circle cx="190" cy="150" r="3"/><circle cx="125" cy="185" r="3"/><circle cx="90" cy="215" r="3"/></g></svg>
-            <span class="k">Guía práctica</span><span class="t">Ángeles y Astros<small>tu mapa interior</small></span><span class="k">Biblioteca Sagrada</span>
-          </div>
-          <h3>Ángeles y Astros</h3>
-          <p>Descubre tu ángel guardián, entiende tu carta astral básica y aprovecha las fases de la luna a tu favor.</p>
+          <div class="cover c-salmos"><svg class="art" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice"><g stroke="#f6dc9e" stroke-width="1" opacity=".5"><path d="M125 175L20 20M125 175L70 10M125 175L125 5M125 175L180 10M125 175L230 20M125 175L5 90M125 175L245 90"/></g><path d="M70 205c28-12 45-8 55 4c10-12 27-16 55-4v52c-28-12-45-8-55 4c-10-12-27-16-55-4z" fill="#1a1206" stroke="#f6dc9e" stroke-width="2"/><path d="M125 209v52" stroke="#f6dc9e" stroke-width="2"/><circle cx="125" cy="175" r="9" fill="#f6dc9e"/></svg><span class="k">Guía práctica y cabalística</span><span class="t">El Uso de los Salmos<small>150 Tehilim</small></span><span class="k">Biblioteca Sagrada</span></div>
+          <h3>El Uso de los Salmos</h3>
+          <p>Guía práctica y cabalística de los 150 Tehilim. Aprende qué salmo leer en cada momento de tu vida y cómo hacerlo con intención.</p>
           <ul>
-            <li><svg><use href="#ck"/></svg>Cómo pedir ayuda y reconocer señales angelicales</li>
-            <li><svg><use href="#ck"/></svg>Signos, planetas y casas explicados sin complicar</li>
-            <li><svg><use href="#ck"/></svg>Calendario lunar con rituales por fase</li>
+            <li><svg><use href="#ck"/></svg>Los 150 Tehilim explicados de forma práctica</li>
+            <li><svg><use href="#ck"/></svg>Enfoque cabalístico para entender su sentido</li>
+            <li><svg><use href="#ck"/></svg>Qué salmo usar según cada situación</li>
           </ul>
           <div class="buy">
             <div class="price"><b>US$ 9</b><s>US$ 19</s></div>
-            <a class="btn btn-gold" href="https://pay.hotmart.com/TU-LINK-ASTROS">Quiero este libro</a>
+            <!-- REEMPLAZA con tu enlace de checkout de Hotmart (producto ID 9118057) -->
+            <a class="btn btn-gold" href="https://pay.hotmart.com/TU-LINK-SALMOS">Quiero este libro</a>
           </div>
         </article>
 
@@ -357,20 +327,19 @@ em.g{font-style:italic;color:var(--gold-2);font-weight:500}
       <!-- COMBO -->
       <div class="combo" id="combo">
         <div class="fan" aria-hidden="true">
-          <div class="cover c-tarot f1"><span class="k">Guía</span><span class="t">Tarot</span><span class="k">Biblioteca Sagrada</span></div>
-          <div class="cover c-salmos f2"><span class="k">Guía</span><span class="t">Los Salmos</span><span class="k">Biblioteca Sagrada</span></div>
-          <div class="cover c-astros f3"><span class="k">Guía</span><span class="t">Ángeles y Astros</span><span class="k">Biblioteca Sagrada</span></div>
+          <div class="cover c-astros f1"><svg class="art" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#f6dc9e" stroke-width="1.2" opacity=".7"><circle cx="125" cy="170" r="46"/><circle cx="125" cy="170" r="30"/><path d="M79 170c-30-30-55-28-68-8c24-2 40 8 52 28c-26-8-42 0-50 16c26-4 46 6 66 22M171 170c30-30 55-28 68-8c-24-2-40 8-52 28c26-8 42 0 50 16c-26-4-46 6-66 22"/></g><circle cx="125" cy="170" r="12" fill="#f6dc9e"/><g fill="#f6dc9e"><circle cx="60" cy="90" r="2"/><circle cx="195" cy="100" r="2.5"/><circle cx="170" cy="60" r="1.5"/><circle cx="90" cy="250" r="2"/></g></svg><span class="k">Astros · Tarot · Ángeles</span><span class="t">El Código Celeste</span><span class="k">Biblioteca Sagrada</span></div>
+          <div class="cover c-salmos f3"><svg class="art" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice"><g stroke="#f6dc9e" stroke-width="1" opacity=".5"><path d="M125 175L20 20M125 175L70 10M125 175L125 5M125 175L180 10M125 175L230 20M125 175L5 90M125 175L245 90"/></g><path d="M70 205c28-12 45-8 55 4c10-12 27-16 55-4v52c-28-12-45-8-55 4c-10-12-27-16-55-4z" fill="#1a1206" stroke="#f6dc9e" stroke-width="2"/><path d="M125 209v52" stroke="#f6dc9e" stroke-width="2"/><circle cx="125" cy="175" r="9" fill="#f6dc9e"/></svg><span class="k">Guía práctica y cabalística</span><span class="t">El Uso de los Salmos<small>150 Tehilim</small></span><span class="k">Biblioteca Sagrada</span></div>
         </div>
         <div>
-          <span class="save">Ahorras más del 40%</span>
+          <span class="save">Ahorras US$ 6 frente a comprarlos por separado</span>
           <h3>Pack Completo</h3>
-          <p class="lead" style="margin:0">Los tres libros juntos, con un regalo extra para empezar.</p>
+          <p class="lead" style="margin:0">Los dos libros juntos para que tengas la biblioteca completa.</p>
           <ul>
-            <li><svg><use href="#ck"/></svg>Los 3 ebooks completos en PDF</li>
-            <li><svg><use href="#ck"/></svg>Bonus: calendario lunar imprimible</li>
-            <li><svg><use href="#ck"/></svg>Actualizaciones gratis de cada libro</li>
+            <li><svg><use href="#ck"/></svg>El Código Celeste: Astros, Tarot y Ángeles</li>
+            <li><svg><use href="#ck"/></svg>El Uso de los Salmos: Guía de los 150 Tehilim</li>
+            <li><svg><use href="#ck"/></svg>Descarga inmediata de ambos PDF</li>
           </ul>
-          <div class="price" style="margin-bottom:1.2rem"><b>US$ 19</b><s>US$ 62</s></div>
+          <div class="price" style="margin-bottom:1.2rem"><b>US$ 15</b><s>US$ 21</s></div>
           <a class="btn btn-gold" href="https://pay.hotmart.com/TU-LINK-PACK">Quiero el pack completo</a>
         </div>
       </div>
@@ -445,8 +414,8 @@ em.g{font-style:italic;color:var(--gold-2);font-weight:500}
     <div class="wrap" style="position:relative">
       <div class="eyebrow">Tu momento es ahora</div>
       <h2 style="margin-top:1rem">Empieza hoy a leer las señales</h2>
-      <p class="lead">Llévate la Biblioteca Sagrada completa por menos de lo que cuesta una sola consulta.</p>
-      <a class="btn btn-gold" href="https://pay.hotmart.com/TU-LINK-PACK">Quiero el pack completo · US$ 19</a>
+      <p class="lead">Llévate los dos libros juntos y empieza a leer hoy mismo.</p>
+      <a class="btn btn-gold" href="https://pay.hotmart.com/TU-LINK-PACK">Quiero el pack completo · US$ 15</a>
     </div>
   </section>
 
@@ -457,7 +426,7 @@ em.g{font-style:italic;color:var(--gold-2);font-weight:500}
   </footer>
 
   <div class="sticky">
-    <div>Pack completo<b>US$ 19</b></div>
+    <div>Pack completo<b>US$ 15</b></div>
     <a class="btn btn-gold" href="https://pay.hotmart.com/TU-LINK-PACK">Comprar ahora</a>
   </div>
 </div>
