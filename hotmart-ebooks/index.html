@@ -155,13 +155,14 @@ em.g{font-style:italic;color:var(--gold-2);font-weight:500}
 .quote{font-family:var(--display);font-style:italic;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.25;color:var(--gold-2);border-left:2px solid var(--gold);padding-left:1.4rem;margin:0}
 .quote small{display:block;margin-top:.8rem;font-family:var(--body);font-style:normal;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
 
-/* reseñas */
-.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
-.rev{padding:1.5rem;border-radius:16px;background:var(--ink-2);border:1px solid var(--line);display:grid;gap:.9rem;align-content:start}
-.stars{color:var(--gold);letter-spacing:.15em}
-.rev p{margin:0;font-size:.98rem}
-.demo{justify-self:start;font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#1c1405;background:var(--gold);border-radius:999px;padding:.2rem .6rem}
-.rev footer{color:var(--mute);font-size:.85rem}
+/* para quién */
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.who-c{display:flex;gap:.9rem;align-items:flex-start;padding:1.3rem 1.4rem;border-radius:16px;background:var(--ink-2);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.who-c:hover{border-color:var(--gold);transform:translateY(-2px)}
+.who-c svg{flex:none;width:22px;height:22px;margin-top:.15em;padding:3px;border-radius:50%;color:#1c1405;background:var(--gold)}
+.who-c p{margin:0;color:var(--mute);font-size:.98rem}
+.who-c b{display:block;color:var(--cream);font-family:var(--display);font-size:1.35rem;font-weight:600;line-height:1.15;margin-bottom:.25rem}
+.who-note{margin:1.6rem 0 0;color:var(--mute);font-size:.84rem;max-width:70ch}
 
 /* garantía */
 .guar{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;padding:2.2rem;border-radius:22px;border:1px solid var(--line);background:linear-gradient(135deg,#1b1830,#0f0d1d)}
@@ -193,7 +194,7 @@ em.g{font-style:italic;color:var(--gold-2);font-weight:500}
 
 @media (max-width:900px){
   .hero-grid,.combo,.two{grid-template-columns:1fr}
-  .shop,.steps,.reviews{grid-template-columns:1fr}
+  .shop,.steps,.who{grid-template-columns:1fr}
   .strip .wrap{grid-template-columns:1fr 1fr}
   .item .cover{width:48%}
   .sec{padding-block:3.6rem}
@@ -393,32 +394,21 @@ em.g{font-style:italic;color:var(--gold-2);font-weight:500}
 
   <!-- PARA QUIÉN -->
   <section class="sec" style="padding-top:0">
-    <div class="wrap two">
-      <div>
-        <div class="eyebrow">Para quién es</div>
-        <h2 style="font-size:clamp(2rem,4vw,3rem);margin:.9rem 0 1.4rem">Si sientes que hay <em class="g">algo más</em> y no sabes por dónde empezar</h2>
-        <div class="pills">
-          <span>Principiantes</span><span>Buscas claridad en el amor</span><span>Decisiones de trabajo</span><span>Quieres rezar con intención</span><span>Curiosidad por los astros</span><span>Ya lees y quieres profundizar</span>
-        </div>
-      </div>
-      <blockquote class="quote">“Lo que buscas también te está buscando.”<small>Sabiduría atribuida a Rumi</small></blockquote>
-    </div>
-  </section>
-
-  <!-- RESEÑAS -->
-  <section class="sec" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow">Lectores</div>
-        <h2>Lo que dicen quienes ya empezaron</h2>
+        <div class="eyebrow">Para quién es</div>
+        <h2>Si te suena familiar, <em class="g">esta biblioteca</em> es para ti</h2>
+        <p class="lead">Estas guías están hechas para quienes sienten que hay algo más y quieren una forma sencilla y respetuosa de explorarlo.</p>
       </div>
-      <!-- RESEÑAS DE EJEMPLO: son texto de muestra para ver el diseño.
-     Antes de vender, reemplaza cada tarjeta por una reseña real de un comprador y elimina la etiqueta <span class="demo">. -->
-      <div class="reviews">
-        <div class="rev"><span class="demo">Ejemplo</span><div class="stars">★★★★★</div><p>Muy clara la explicación de qué salmo usar en cada situación. El plan de 21 días me ayudó a tener constancia.</p><footer>Cliente de ejemplo · Libro de Salmos</footer></div>
-        <div class="rev"><span class="demo">Ejemplo</span><div class="stars">★★★★★</div><p>Nunca había tocado un mazo de tarot y con las tiradas guiadas pude hacer mi primera lectura el mismo día.</p><footer>Cliente de ejemplo · Tarot desde Cero</footer></div>
-        <div class="rev"><span class="demo">Ejemplo</span><div class="stars">★★★★☆</div><p>El calendario lunar es lo que más uso. Explica la carta astral sin tecnicismos innecesarios.</p><footer>Cliente de ejemplo · Ángeles y Astros</footer></div>
-      </div>
+      <div class="who">
+        <div class="who-c"><svg><use href="#ck"/></svg><p><b>Quiero rezar con intención</b> y no sé qué salmo elegir para lo que estoy viviendo.</p></div>
+        <div class="who-c"><svg><use href="#ck"/></svg><p><b>Me llama el tarot</b> pero no sé por dónde empezar ni qué significan las cartas.</p></div>
+        <div class="who-c"><svg><use href="#ck"/></svg><p><b>Tengo una decisión importante</b> y busco claridad antes de dar el siguiente paso.</p></div>
+        <div class="who-c"><svg><use href="#ck"/></svg><p><b>Creo en las señales</b> y quiero aprender a reconocerlas y leerlas con criterio.</p></div>
+        <div class="who-c"><svg><use href="#ck"/></svg><p><b>Mi signo me intriga</b> pero quiero ir más allá del horóscopo de revista.</p></div>
+        <div class="who-c"><svg><use href="#ck"/></svg><p><b>Necesito un momento de calma</b> y un ritual propio para empezar o cerrar mi día.</p></div>
+        </div>
+      <p class="who-note">Son guías de espiritualidad y reflexión personal. No prometen resultados garantizados ni reemplazan la ayuda médica, legal o psicológica profesional.</p>
     </div>
   </section>
 
